@@ -16,6 +16,9 @@ def render():
         raise ValueError("printer line outside the 1-240 character gate")
     if LINE.strip() != LINE or "\n" in LINE:
         raise ValueError("printer line must be a single line with no padding")
+    encoded = LINE.encode("utf-8")
+    if len(encoded) > MAX_CHARS:
+        raise ValueError("printer line outside the 240-byte cap")
     return LINE
 
 
